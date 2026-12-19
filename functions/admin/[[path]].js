@@ -1,5 +1,6 @@
 // Pannello di Jessica: /admin/  (prenotazioni, richieste, ordini, accessi al corso, export Excel)
-import { db, esc, html, redirect, readForm, sign, unsign, getCookie, setCookie, validEmail, grantCourse, magicLink, sendMail, eur } from "../_lib/util.js";
+import { db, esc, html, redirect, readForm, sign, unsign, getCookie, setCookie, validEmail, grantCourse, magicLink, sendMail, eur, markPaid, orderNumber } from "../_lib/util.js";
+import { buildReceipt } from "../_lib/invoice.js";
 
 const STATI_RICHIESTE = ["Non completato", "Completato", "Pagato", "Non pagato"];
 const STATI_ORDINI = ["in attesa", "pagato", "completato", "annullato", "rimborsato"];
@@ -51,7 +52,13 @@ export async function onRequest({ request, env, params }) {
   if (path === "stato" && method === "POST") {
     const f = await readForm(request, env);
     const table = f && f("tabella") === "ordini" ? "ordini" : "richieste";
-    if (f) await D.prepare(`UPDATE ${table} SET stato=? WHERE id=?`).bind(f("stato"), Number(f("id"))).run();
+    if (f) {
+      const id = Number(f("id")), stato = f("stato");
+      const before = table === "ordini" ? await D.prepare("SELECT stato FROM ordini WHERE id=?").bind(id).first() : null;
+      // ordine con bonifico segnato "pagato": parte la ricevuta alla cliente e a Jessica (come WooCommerce)
+      if (table === "ordini" && stato === "pagato" && before && before.stato !== "pagato") await markPaid(env, id, null, true);
+      else await D.prepare(`UPDATE ${table} SET stato=? WHERE id=?`).bind(stato, id).run();
+    }
     return redirect(`/admin/?tab=${table}`);
   }
   if (path === "accessi" && method === "POST") {
@@ -64,6 +71,12 @@ export async function onRequest({ request, env, params }) {
         `Ciao,\n\necco il tuo link per entrare nel Corso degli Oracoli:\n${await magicLink(env, email)}\n\nJessica`);
     }
     return redirect("/admin/?tab=accessi");
+  }
+  const pdfMatch = path.match(/^ricevuta\/(\d+)$/);
+  if (pdfMatch) {
+    const o = await D.prepare("SELECT * FROM ordini WHERE id=?").bind(Number(pdfMatch[1])).first();
+    if (!o) return new Response("Ordine non trovato", { status: 404 });
+    return new Response(await buildReceipt(o), { headers: { "Content-Type": "application/pdf", "Content-Disposition": `inline; filename=ricevuta-${orderNumber(o.id)}.pdf` } });
   }
   const exp = path.match(/^export\/(richieste|ordini|accessi_corso)\.csv$/);
   if (exp) {
@@ -90,9 +103,9 @@ export async function onRequest({ request, env, params }) {
         return `<tr><td>${r.id}</td><td>${esc(r.creato)}</td><td>${esc(r.tipo)}</td><td><strong>${esc(r.nome)}</strong><br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a><br>${esc(r.telefono)}</td><td style="max-width:420px">${det}</td><td>${statusForm("richieste", r.id, STATI_RICHIESTE, r.stato)}</td></tr>`;
       }).join("") || `<tr><td colspan="6">Ancora nessuna richiesta.</td></tr>`) + `</table></div>`;
   } else if (tab === "ordini") {
-    body += `<p><a href="/admin/export/ordini.csv">Scarica in Excel (CSV)</a> · I pagamenti con carta li vedi anche nella dashboard di Stripe.</p><div style="overflow-x:auto"><table><tr><th>#</th><th>Data</th><th>Prodotto</th><th>Importo</th><th>Cliente</th><th>Metodo</th><th>Stato</th></tr>` +
-      (ord.results.map((o) => `<tr><td>${o.id}</td><td>${esc(o.creato)}</td><td>${esc(o.prodotto)}</td><td>${eur(o.importo)}</td><td><strong>${esc(o.nome)}</strong><br><a href="mailto:${esc(o.email)}">${esc(o.email)}</a><br>${esc(o.telefono)}${o.note ? `<br><em>${esc(o.note)}</em>` : ""}</td><td>${esc(o.metodo)}</td><td>${statusForm("ordini", o.id, STATI_ORDINI, o.stato)}</td></tr>`).join("")
-        || `<tr><td colspan="7">Ancora nessun ordine sul nuovo sito.</td></tr>`) + `</table></div>`;
+    body += `<p><a href="/admin/export/ordini.csv">Scarica in Excel (CSV)</a> · I pagamenti con carta li vedi anche nella dashboard di Stripe.</p><div style="overflow-x:auto"><table><tr><th>#</th><th>Data</th><th>Prodotto</th><th>Importo</th><th>Cliente</th><th>Metodo</th><th>Stato</th><th>Ricevuta</th></tr>` +
+      (ord.results.map((o) => `<tr><td>${orderNumber(o.id)}</td><td>${esc(o.creato)}</td><td>${esc(o.prodotto)}</td><td>${eur(o.importo)}</td><td><strong>${esc(o.nome)}</strong><br><a href="mailto:${esc(o.email)}">${esc(o.email)}</a><br>${esc(o.telefono)}${o.note ? `<br><em>${esc(o.note)}</em>` : ""}</td><td>${esc(o.metodo)}</td><td>${statusForm("ordini", o.id, STATI_ORDINI, o.stato)}</td><td><a href="/admin/ricevuta/${o.id}" target="_blank">PDF</a></td></tr>`).join("")
+        || `<tr><td colspan="8">Ancora nessun ordine sul nuovo sito.</td></tr>`) + `</table></div>`;
   } else {
     body += `<form class="form" method="post" action="/admin/accessi" style="max-width:560px;margin-bottom:2rem">
 <div><label for="ae">Dai accesso al Corso degli Oracoli a</label><input id="ae" type="email" name="email" required placeholder="email della cliente"></div>

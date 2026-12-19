@@ -6,7 +6,6 @@
   "whatsapp_messaggio": "Ciao, ho visto il sito vorrei info",
   "telefono_visibile": "327 837 8645",
   "instagram": "https://www.instagram.com/tarocchidijessica/",
-
   "prezzi": {
     "telefono_jessica": "40 €",
     "telefono_sibilla": "20 €",
@@ -17,24 +16,33 @@
   "orari_jessica": "dal lunedì al venerdì, dalle 9:30 alle 15:30",
   "orari_sibilla": "tutti i giorni nelle ore serali, su appuntamento",
   "tempi_risposta_scritta": "24/48 ore",
-
   "link_pagamento": {
     "consulto_telefono": "https://buy.stripe.com/dRm28keH5eJhcH82sU08g02",
     "consulto_scritto": "https://buy.stripe.com/5kQaEQgPd8kTfTkd7y08g03",
     "rituali": "https://buy.stripe.com/8x2fZabuT8kT6iK7Ne08g04"
   },
-
   "avviso_home": {
     "attivo": true,
     "titolo": "🔮 Avviso importante",
     "immagine": "/wp-content/uploads/2026/08/tarocchi.png",
     "immagine_grande": "/wp-content/uploads/2026/08/WhatsApp_Image_2026-08-04_at_09.39.27-removebg-preview.png"
   },
-
   "popup": {
     "attivo": false,
     "giorni_cookie": 1
   },
-
-  "istruzioni_bonifico": "Per ricevere i dati aggiornati per il pagamento (Postepay, P2P o bonifico) contatta direttamente Jessica via WhatsApp o email. Dopo il pagamento invia la ricevuta per confermare il consulto."
+  "istruzioni_bonifico": "Per ricevere i dati aggiornati per il pagamento (Postepay, P2P o bonifico) contatta direttamente Jessica via WhatsApp o email. Dopo il pagamento invia la ricevuta per confermare il consulto.",
+  "ricevuta": {
+    "attiva": true,
+    "titolo": "Ricevuta di pagamento",
+    "intestazione": "Tarocchi di Jessica",
+    "indirizzo": "Via Francesco Gonin 15",
+    "cap_citta": "00133 Roma (RM) – Italia",
+    "partita_iva": "18194951002",
+    "telefono": "327 837 8645",
+    "email": "tarocchidijessica@gmail.com",
+    "giorni_scadenza": 30,
+    "nota_fiscale": "",
+    "piede": "Grazie per la fiducia. Documento di cortesia."
+  }
 }

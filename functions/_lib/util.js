@@ -1,5 +1,7 @@
 // Funzioni comuni del sito su Cloudflare Pages: database D1, email (Resend), Stripe, cookie firmati.
 import { SETTINGS, THANKS } from "./private.js";
+import { receiptAttachment, orderNumber } from "./invoice.js";
+export { orderNumber };
 
 export const COURSE_PRODUCT_ID = 1024;
 export const S = SETTINGS;
@@ -54,13 +56,13 @@ export async function saveRequest(env, tipo, nome, email, telefono, dettagli) {
 
 /* ------------------------------- email ------------------------------- */
 /** Invia un'email con Resend (https://resend.com). Senza chiave, la scrive solo nei log. */
-export async function sendMail(env, to, subject, text, replyTo) {
+export async function sendMail(env, to, subject, text, replyTo, attachments) {
   if (!env.RESEND_API_KEY) { console.log("EMAIL NON INVIATA (manca RESEND_API_KEY)", to, subject, "\n" + text); return false; }
   const from = env.MAIL_FROM || "Jessica <noreply@tarocchidijessica.com>";
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+    body: JSON.stringify({ from, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}), ...(attachments ? { attachments } : {}) }),
   });
   if (!r.ok) console.log("Errore Resend", r.status, await r.text());
   return r.ok;
@@ -150,21 +152,25 @@ export async function magicLink(env, email) {
   return `${site(env)}/area-riservata/entra/${await sign(env, email.toLowerCase(), 7 * 86400)}`;
 }
 
-/** Segna l'ordine come pagato una sola volta, invia le email e, per il corso, dà l'accesso. */
-export async function markPaid(env, oid, sessionId) {
+/** Segna l'ordine come pagato una sola volta, invia le email con la ricevuta PDF e, per il corso, dà l'accesso.
+ *  force=true: usato dal pannello quando Jessica segna come pagato un ordine con bonifico. */
+export async function markPaid(env, oid, sessionId, force = false) {
   const D = await db(env);
-  const row = await D.prepare("SELECT * FROM ordini WHERE id=?").bind(oid).first();
-  if (!row || row.stato === "pagato") return row;
+  let row = await D.prepare("SELECT * FROM ordini WHERE id=?").bind(oid).first();
+  if (!row || (row.stato === "pagato" && !force)) return row;
   if (sessionId && row.stripe_session && row.stripe_session !== sessionId) return row;
   await D.prepare("UPDATE ordini SET stato='pagato', pagato=? WHERE id=?").bind(now(), oid).run();
+  row = { ...row, stato: "pagato", pagato: now() };
+  const n = orderNumber(oid);
+  const pdf = S.ricevuta?.attiva === false ? undefined : [await receiptAttachment(row)];
   let extra = "";
   if (Number(row.prodotto_id) === COURSE_PRODUCT_ID) {
     await grantCourse(env, row.email, "acquisto");
     extra = `\n\nClicca qui per accedere al tuo corso: Oracoli di Jessica\n${await magicLink(env, row.email)}\n`;
   }
-  await sendMail(env, row.email, `Pagamento ricevuto – ordine #${oid}`,
-    `Ciao ${row.nome},\n\nil pagamento per "${row.prodotto}" (${eur(row.importo)}) è andato a buon fine.${extra}\nJessica ti contatterà a breve.\n\nGrazie per la fiducia,\nJessica`);
-  await sendMail(env, adminEmail(env), `Ordine #${oid} pagato con carta – ${row.prodotto}`,
-    `Cliente: ${row.nome}\nEmail: ${row.email}\nTelefono: ${row.telefono}\nNote: ${row.note}\nImporto: ${eur(row.importo)}`, row.email);
-  return { ...row, stato: "pagato" };
+  await sendMail(env, row.email, `Pagamento ricevuto – ordine #${n}`,
+    `Ciao ${row.nome},\n\nil pagamento per "${row.prodotto}" (${eur(row.importo)}) è andato a buon fine.${extra}\nIn allegato trovi la ricevuta.\nJessica ti contatterà a breve.\n\nGrazie per la fiducia,\nJessica`, null, pdf);
+  await sendMail(env, adminEmail(env), `Ordine #${n} pagato (${row.metodo === "carta" ? "carta" : "bonifico"}) – ${row.prodotto}`,
+    `Cliente: ${row.nome}\nEmail: ${row.email}\nTelefono: ${row.telefono}\nNote: ${row.note}\nImporto: ${eur(row.importo)}\n\nRicevuta in allegato.`, row.email, pdf);
+  return row;
 }
