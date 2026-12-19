@@ -84,7 +84,20 @@ for f in OUT.rglob("*.html"):
 # file statici
 shutil.copytree(BASE / "static", OUT / "static", dirs_exist_ok=True)
 if os.environ.get("TARGET") == "cloudflare":
-    # Cloudflare Pages: niente PHP e niente file privati (le lezioni del corso NON vanno pubblicate)
+    # Cloudflare Pages: niente PHP e niente file privati (le lezioni del corso NON vanno pubblicate).
+    # Le parti riservate finiscono in functions/_lib/private.js, usato solo dalle funzioni lato server.
+    priv = OUT / "api" / "private"
+    mod = {
+        "THANKS": (priv / "thanks.html").read_text(encoding="utf-8"),
+        "COURSE": {s: (priv / f"{s}.html").read_text(encoding="utf-8") for s in A.PROTECTED},
+        "SETTINGS": A.SETTINGS,
+        "PRODUCTS": {str(p["id"]): {"title": p["title"], "price": p["price"]} for p in A.PRODUCTS.values()},
+        "FLOWERS": [f["title"] for f in A.FLOWERS],
+    }
+    js = "// File generato da export_html.py: non modificarlo a mano.\n" + "".join(
+        f"export const {k} = {json.dumps(v, ensure_ascii=False)};\n" for k, v in mod.items())
+    (BASE / "functions" / "_lib").mkdir(parents=True, exist_ok=True)
+    (BASE / "functions" / "_lib" / "private.js").write_text(js, encoding="utf-8")
     shutil.rmtree(OUT / "api", ignore_errors=True)
     (OUT / "_redirects").write_text(
         "/contattami%20ora/  /contattami-ora/  301\n/il-mio-blog_/  /blog/  301\n/fiori-di-bach-2/  /fiori-di-bach/  301\n"

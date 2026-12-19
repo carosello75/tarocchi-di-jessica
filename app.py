@@ -251,7 +251,9 @@ def wa_link(text=None):
 
 def act(name):
     """Destinazione dei moduli: vuota su Flask (stessa pagina), file PHP nella versione HTML."""
-    return f"/api/{name}.php" if STATIC else ""
+    if not STATIC:
+        return ""
+    return f"/api/{name}" if os.environ.get("TARGET") == "cloudflare" else f"/api/{name}.php"
 
 @app.context_processor
 def _ctx():
