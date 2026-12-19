@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_m.html" import phero, hidden, field with context %}
+{% block title %}Lettura dei tarocchi con risposta scritta – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Lettura dei Tarocchi con Risposta Scritta', '7 domande · ' ~ S.prezzi.consulto_scritto, 'Compila il modulo qui sotto e lascia le tue domande: ti invierò le risposte in ' ~ S.tempi_risposta_scritta ~ '.') }}
+<section><div class="wrap split" style="align-items:start">
+  <div>
+    <h2>Come funziona</h2>
+    <ul class="checks" style="grid-template-columns:1fr">
+      <li>Scrivi i tuoi dati e le tue 7 domande</li>
+      <li>Paga in modo sicuro online ({{ S.prezzi.consulto_scritto }})</li>
+      <li>Ricevi le risposte di Jessica in {{ S.tempi_risposta_scritta }}</li>
+    </ul>
+    <p>Questo tipo di consulenza è ideale se hai degli interrogativi ai quali da sola non riesci a trovare risposta. Ricorda che potrai chiedere tutto tranne domande strettamente legate alla salute, perché non sono un medico.</p>
+    <p class="note">Se paghi con Postepay o bonifico, girami la copia del pagamento su <a href="{{ wa() }}" target="_blank" rel="noopener">WhatsApp</a>. Nei periodi con tante richieste può volerci qualche giorno in più.</p>
+  </div>
+  <form class="form" method="post" action="{{ act('lettura') }}">
+    {{ hidden() }}
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <div class="row">{{ field('nome', 'Nome', form=form, ac='given-name') }}{{ field('cognome', 'Cognome', form=form, ac='family-name') }}</div>
+    <div class="row">{{ field('email', 'Email', 'email', form=form, ac='email') }}{{ field('telefono', 'Telefono', 'tel', form=form, ac='tel') }}</div>
+    {% for i in range(1, 8) %}{{ field('domanda' ~ i, 'Domanda ' ~ i, 'textarea', form=form) }}{% endfor %}
+    <button class="btn btn-gold">Invia le domande e vai al pagamento</button>
+    <p class="note">Inviando accetti la <a href="/privacy-policy-2/">privacy policy</a>.</p>
+  </form>
+</div></section>
+{% endblock %}

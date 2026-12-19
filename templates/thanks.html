@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} – Tarocchi di Jessica{% endblock %}
+{% block main %}
+<section class="phero dark stars" style="min-height:60vh;display:grid;place-items:center"><div class="narrow">
+  <div class="divider">✦</div><h1>{{ title }}</h1><p class="lead">{{ text }}</p>
+  <div class="btn-row" style="justify-content:center;margin-top:2rem">
+    {% if course %}<a class="btn btn-gold" href="/corso-oracoli/">Vai al corso</a>{% endif %}
+    {% if whatsapp %}<a class="btn btn-wa" href="{{ wa('Ciao Jessica, ho fatto un ordine e vorrei i dati per il pagamento') }}" target="_blank" rel="noopener">Scrivi a Jessica</a>{% endif %}
+    <a class="btn btn-ghost" href="/">Torna alla home</a></div>
+</div></section>
+{% endblock %}

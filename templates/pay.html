@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_m.html" import phero with context %}
+{% block title %}Paga il tuo consulto – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Paga il tuo consulto', 'Pagamento sicuro', '') }}
+<section><div class="narrow center">
+  {% if pren %}<div class="alert ok">Grazie {{ pren.nome }}! Abbiamo registrato la tua prenotazione con <strong>{{ pren.cartomante }}</strong>. Ora completa il pagamento.</div>{% endif %}
+  <img src="{{ media('/wp-content/uploads/2024/11/jessica-2.png') }}" alt="Jessica Bosco" style="width:260px;border-radius:50%;margin:0 auto 2rem;aspect-ratio:1;object-fit:cover" width="260" height="260">
+  <a class="btn btn-gold" href="{{ link }}" style="font-size:1.05rem;padding:1.1rem 2.2rem">Clicca qui per il pagamento</a>
+  <p class="note" style="margin-top:1.2rem">Pagamento protetto da Stripe: carta, Apple Pay, Google Pay. Jessica Bosco</p>
+  <p class="note">Preferisci Postepay o bonifico? <a href="{{ wa('Ciao Jessica, vorrei i dati per pagare il consulto') }}" target="_blank" rel="noopener">Chiedi i dati aggiornati su WhatsApp</a>.</p>
+</div></section>
+{% endblock %}

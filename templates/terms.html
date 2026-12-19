@@ -1,0 +1,17 @@
+{% extends "_legal.html" %}
+{% block title %}Termini e condizioni – Tarocchi di Jessica{% endblock %}
+{% block legal_title %}Termini e condizioni{% endblock %}
+{% block legal %}
+<h2>I servizi</h2>
+<p>I consulti di cartomanzia, le stese, i rituali, i Fiori di Bach e i corsi offerti da {{ S.titolare }} hanno finalità di orientamento personale, crescita spirituale e intrattenimento. Non sostituiscono in alcun modo pareri medici, psicologici, legali o finanziari. Non si rispondono domande strettamente legate alla salute.</p>
+<h2>Chi può richiederli</h2>
+<p>I servizi sono riservati a persone maggiorenni. Il consulto telefonico è riservato alle donne.</p>
+<h2>Prezzi e pagamenti</h2>
+<p>I prezzi sono indicati in euro nelle pagine di ciascun servizio. I pagamenti online avvengono tramite Stripe; in alternativa è possibile pagare con bonifico o Postepay richiedendo i dati aggiornati direttamente a Jessica.</p>
+<h2>Tempi</h2>
+<p>Dopo il pagamento del consulto telefonico Jessica ti contatta con le disponibilità. Le risposte scritte arrivano di norma in {{ S.tempi_risposta_scritta }}; nei periodi di molte richieste i tempi possono allungarsi.</p>
+<h2>Contenuti digitali e corsi</h2>
+<p>I corsi sono contenuti digitali ad accesso personale: il link di accesso non va condiviso. Con l'accesso immediato al contenuto digitale accetti che il diritto di recesso non si applichi, come previsto dal Codice del Consumo.</p>
+<h2>Contatti</h2>
+<p>Per qualsiasi domanda: <a href="mailto:{{ S.email }}">{{ S.email }}</a> · WhatsApp {{ S.telefono_visibile }}.</p>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% from "_m.html" import hidden with context %}
+{% block title %}Gestione – Tarocchi di Jessica{% endblock %}
+{% block main %}
+<section class="admin"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+    <h1 style="font-size:2.4rem;margin:0">Gestione del sito</h1>
+    <a href="/admin/logout/">Esci</a></div>
+  <nav class="filters" style="justify-content:flex-start;margin-top:1.5rem">
+    <a class="btn btn-sm {% if tab != 'richieste' %}btn-line{% endif %}" href="?tab=richieste">Prenotazioni e richieste ({{ richieste|length }})</a>
+    <a class="btn btn-sm {% if tab != 'ordini' %}btn-line{% endif %}" href="?tab=ordini">Ordini ({{ ordini|length }})</a>
+    <a class="btn btn-sm {% if tab != 'accessi' %}btn-line{% endif %}" href="?tab=accessi">Accessi al corso ({{ accessi|length }})</a>
+  </nav>
+
+  {% if tab == 'richieste' %}
+  <p><a href="/admin/export/richieste.csv">Scarica in Excel (CSV)</a></p>
+  <div style="overflow-x:auto"><table><tr><th>#</th><th>Data</th><th>Tipo</th><th>Cliente</th><th>Dettagli</th><th>Stato</th></tr>
+  {% for r in richieste %}{% set d = json.loads(r.dettagli or '{}') %}
+    <tr><td>{{ r.id }}</td><td>{{ r.creato }}</td><td>{{ r.tipo }}</td>
+    <td><strong>{{ r.nome }}</strong><br><a href="mailto:{{ r.email }}">{{ r.email }}</a><br>{{ r.telefono }}</td>
+    <td style="max-width:420px">{% for k, v in d.items() %}<div><b>{{ k }}:</b> {% if v is string %}{{ v }}{% else %}<ol>{% for x in v %}<li>{{ x }}</li>{% endfor %}</ol>{% endif %}</div>{% endfor %}</td>
+    <td><form method="post" action="/admin/stato/">{{ hidden() }}<input type="hidden" name="id" value="{{ r.id }}"><input type="hidden" name="tabella" value="richieste">
+      <select name="stato" onchange="this.form.submit()">{% for s in stati %}<option {% if s == r.stato %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form></td></tr>
+  {% else %}<tr><td colspan="6">Ancora nessuna richiesta.</td></tr>{% endfor %}</table></div>
+
+  {% elif tab == 'ordini' %}
+  <p><a href="/admin/export/ordini.csv">Scarica in Excel (CSV)</a> · Lo storico degli ordini WooCommerce è nel file <code>data_import/ordini_woocommerce.tsv</code>. I pagamenti con carta li vedi anche nella dashboard di Stripe.</p>
+  <div style="overflow-x:auto"><table><tr><th>#</th><th>Data</th><th>Prodotto</th><th>Importo</th><th>Cliente</th><th>Metodo</th><th>Stato</th></tr>
+  {% for o in ordini %}<tr><td>{{ o.id }}</td><td>{{ o.creato }}</td><td>{{ o.prodotto }}</td><td>{{ o.importo }} €</td>
+    <td><strong>{{ o.nome }}</strong><br><a href="mailto:{{ o.email }}">{{ o.email }}</a><br>{{ o.telefono }}{% if o.note %}<br><em>{{ o.note }}</em>{% endif %}</td><td>{{ o.metodo }}</td>
+    <td><form method="post" action="/admin/stato/">{{ hidden() }}<input type="hidden" name="id" value="{{ o.id }}"><input type="hidden" name="tabella" value="ordini">
+      <select name="stato" onchange="this.form.submit()">{% for s in ['in attesa', 'pagato', 'completato', 'annullato', 'rimborsato'] %}<option {% if s == o.stato %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form></td></tr>
+  {% else %}<tr><td colspan="7">Ancora nessun ordine sul nuovo sito.</td></tr>{% endfor %}</table></div>
+
+  {% else %}
+  <form class="form" method="post" action="/admin/accessi/" style="max-width:560px;margin-bottom:2rem">{{ hidden() }}
+    <div><label for="ae">Dai accesso al Corso degli Oracoli a</label><input id="ae" type="email" name="email" required placeholder="email della cliente"></div>
+    <label style="display:flex;gap:.5rem;align-items:center;font-weight:400"><input type="checkbox" name="invia" value="1" checked style="width:auto"> Invia subito l'email con il link</label>
+    <button class="btn btn-sm">Aggiungi accesso</button></form>
+  <table><tr><th>Email</th><th>Origine</th><th>Dal</th><th></th></tr>
+  {% for a in accessi %}<tr><td>{{ a.email }}</td><td>{{ a.origine }}</td><td>{{ a.creato }}</td>
+    <td><form method="post" action="/admin/accessi/">{{ hidden() }}<input type="hidden" name="email" value="{{ a.email }}"><input type="hidden" name="azione" value="rimuovi"><button class="btn btn-sm btn-line">Rimuovi</button></form></td></tr>
+  {% else %}<tr><td colspan="4">Nessun accesso. Le clienti che comprano il corso vengono aggiunte in automatico.</td></tr>{% endfor %}</table>
+  {% endif %}
+</div></section>
+{% endblock %}

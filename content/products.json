@@ -1,0 +1,52 @@
+[
+ {
+  "id": 1009,
+  "slug": "consulto-chiamata-con-jessica",
+  "title": "Consulto Chiamata con Jessica",
+  "html": "<h3><strong>Jessica</strong></h3>\n<p>Italy</p>\nCiao se non riesci a fissare un appuntamento con me al telefono o vuoi farti leggere le carte durante le ore serali, avrai la possibilità di consultare le mie “sorelle “ che hanno seguito tutti i miei corsi e sono state formate personalmente da me ! Sono speciali empatiche e molto professionali!\n<strong>Costo 30</strong>\nDurata 20/30 minuti .",
+  "short": "",
+  "price": 30.0,
+  "virtual": true,
+  "image": "/wp-content/uploads/2024/12/Consulto-al-Telefono.webp"
+ },
+ {
+  "id": 1012,
+  "slug": "consulto-chiamata-con-sibilla",
+  "title": "Consulto Chiamata con Sibilla",
+  "html": "<h3><strong>Sibilla</strong></h3>\n<p>ITALY</p>\n<em>\"Se io non sono disponibile ti invito a consultare le mie ragazze , sono cartomanti che ho formato direttamente io sono sicura sapranno soddisfare a pieno le tue esigenze\".</em>\nCiao sono Sibilla, sono pronta a rispondere a tutte le tue domande e incrtezze, puoi contattarmi tutti i giorni nelle ore serali e su appuntamento\n<strong>Costo 20</strong>\nDurata 20/30 minuti .",
+  "short": "",
+  "price": 20.0,
+  "virtual": true,
+  "image": "/wp-content/uploads/2024/12/jessica-store.jpeg"
+ },
+ {
+  "id": 1014,
+  "slug": "consulto-scritto",
+  "title": "Consulto Scritto",
+  "html": "<h3>📜 <strong>Consulto Scritto con Jessica</strong></h3>\nIl <strong>Consulto Scritto</strong> è un'esperienza unica e personalizzata.\nJessica, esperta cartomante, ti fornirà una risposta dettagliata alle tue domande attraverso un messaggio scritto, accompagnato da un'interpretazione profonda delle carte. Riceverai un documento esclusivo che potrai conservare e rileggere ogni volta che ne avrai bisogno.\nPerfetto per chi cerca risposte chiare e riflessioni profonde, il consulto scritto è ideale per chi preferisce ricevere un'analisi completa in forma privata e discreta.",
+  "short": "",
+  "price": 20.0,
+  "virtual": true,
+  "image": "/wp-content/uploads/2025/01/consulto-scritto.webp"
+ },
+ {
+  "id": 1016,
+  "slug": "stesa-speciale",
+  "title": "Stesa Speciale",
+  "html": "<h3>🌟 <strong>Descrizione del Servizio \"Stesa Speciale\" con Jessica</strong></h3>\nLa <strong>Stesa Speciale</strong> è una lettura profonda e personalizzata che va oltre il semplice consulto. Questo servizio è pensato per chi cerca una guida dettagliata su situazioni particolarmente complesse o su scelte importanti della propria vita. Jessica utilizza un metodo unico di disposizione delle carte, che permette di esplorare ogni aspetto della tua domanda, offrendo risposte chiare e precise.\nLa lettura include un'analisi approfondita di passato, presente e futuro, con particolare attenzione agli ostacoli da superare e ai potenziali percorsi da intraprendere. Grazie alla <strong>Stesa Speciale</strong>, riceverai consigli pratici e spirituali per affrontare i tuoi dubbi con maggiore sicurezza.\n👉 <strong>Cosa include:</strong>\n<ul>\n<li>Lettura completa delle carte con disposizione personalizzata.</li>\n<li>Risposta dettagliata alle tue domande.</li>\n<li>Messaggio personalizzato scritto da Jessica, con indicazioni e riflessioni.</li>\n</ul>\n⚠️ <strong>Durata media della lettura:</strong> 60-75 minuti.",
+  "short": "",
+  "price": 79.0,
+  "virtual": false,
+  "image": "/wp-content/uploads/2025/01/jessica-bosco-Stesa-Speciale.webp"
+ },
+ {
+  "id": 1024,
+  "slug": "corso-degli-oracoli",
+  "title": "Corso degli Oracoli",
+  "html": "Leggere le carte e’ un po’ come imparare a guidare .\nSe hai appena preso la patente non inizierai subito a guidare una Ferrari ma comincerai con una piccola utilitaria,con calma e pazienza ed impegno ti suggerisco ,se vuoi diventare una brava lettrice di carte di cominciare dagli oracoli  se possibile se ci cliccano sopra la scritta li indirizzi al corso oracoli ),a meno che tu già non sei del mestiere e quindi vuoi aggiungere alla tua carriera i miei segreti ed una marcia in più per ottimizzare i tuoi consulti e trovare più clienti .\n“Perché vendere pesce quando si può insegna far pescare .”\nCit .genesi.",
+  "short": "Corso oracoli\nPresentazione .\nIn questo corso conoscerai il primo passo verso il mondo dell’intuizione e chiaroveggenza.\nImparerai a conosce e a leggere ed interpretare le carte oracolari per te stessa e per gli altri.al termine del corso riceverai un attestato di partecipazione e sarai in grado di effettuare consulti e consulenze complete di oracoli .\nIl video e’ videoregistrato e potrai seguirlo secondo i tuoi tempi .Riceverai anche un manuale in pdf ed esercizi pratici per allenarti.Anche dopo il corso non sarai sola perché avrai accesso ,iscrivendoti come membro del mio sito ad una chat di supporto dove potrai scambiare idee e chiedere consigli ad altra allieve e cartomanti .\nA chi e’ indicato ?\n-a chi sente una spinta ed un trasporto verso il mondo della cartomanzia\n-a chi sente il desiderio di aiutare gli altri .\n-a chi vuole avere un “risveglio spirituale “\n-a chi vuole avere un piano b lavorativo ed incrementare i guadagni.\nDi cosa avrai bisogno ?\nDi te stessa,una mente aperta e un mazzo di oracoli.\nguarda il video dove ti consiglio alcuni mazzi e dove acquistare",
+  "price": 80.0,
+  "virtual": true,
+  "image": "/wp-content/uploads/2025/01/CORSO-DEGLI-ORACOLI.png"
+ }
+]

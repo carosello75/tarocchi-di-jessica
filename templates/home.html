@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block head %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Tarocchi di Jessica","founder":"Jessica Bosco","url":"{{ SITE_URL }}","email":"{{ S.email }}","sameAs":["{{ S.instagram }}"],"areaServed":"IT"}</script>
+{% endblock %}
+{% block main %}
+<section class="hero dark stars">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Cartomanzia · percorsi spirituali · crescita personale</span>
+      <h1>Tarocchi di <em>Jessica</em></h1>
+      <p class="lead">Ciao, mi chiamo Jessica Bosco, appassionata di tarocchi sin da bambina: grazie a mia mamma e a mia nonna ho scoperto questo fantastico mondo che amo. Oggi sono operatrice olistica qualificata, tarot coach, cartomante e insegnante di tarocchi, sibille, oracoli e sfera di cristallo.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/contattami-ora/">Prenota un consulto</a>
+        <a class="btn btn-ghost" href="#prova-carte">Prova gratis le 3 carte</a>
+      </div>
+      <div class="quick">
+        <a href="/contattami-ora/"><small>Al telefono</small><strong>Consulto {{ S.prezzi.telefono_jessica }}</strong></a>
+        <a href="/lettura-dei-tarocchi-con-risposta-scritta/"><small>Per iscritto</small><strong>7 domande con risposta</strong></a>
+        <a href="/ritualistica/"><small>Energia</small><strong>Ritualistica</strong></a>
+      </div>
+    </div>
+    <div class="arch">
+      <img src="/static/media/hero-jessica.webp" alt="Jessica Bosco con le sue carte dei tarocchi" width="440" height="550" fetchpriority="high">
+      <div class="badge"><b>Master Reiki</b>Registri Akashici · Theta Healing</div>
+    </div>
+  </div>
+</section>
+
+{% if S.avviso_home.attivo %}
+<section id="avviso" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="notice reveal">
+      <a href="{{ media(S.avviso_home.immagine_grande) }}" target="_blank" rel="noopener"><img src="{{ media(S.avviso_home.immagine) }}" alt="Avviso: nuova carta Postepay" loading="lazy" width="320" height="180"></a>
+      <div>
+        <span class="eyebrow">{{ S.avviso_home.titolo }}</span>
+        <h3>La carta Postepay per pagamenti e ricariche è cambiata</h3>
+        <p>Prima di effettuare qualsiasi pagamento, contatta direttamente Jessica per ricevere i nuovi dati corretti e aggiornati. <strong>Non effettuate ricariche sulla vecchia carta.</strong></p>
+        <p class="note">Grazie per l'attenzione e per la vostra fiducia. — Tarocchi di Jessica</p>
+        <a class="btn btn-wa btn-sm" href="{{ wa('Ciao Jessica, vorrei i nuovi dati per il pagamento') }}" target="_blank" rel="noopener">Chiedi i dati su WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="servizi">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">I miei servizi di tarocchi</span>
+      <h2>Cartomante e lettrice di tarocchi</h2>
+      <p class="lead">Offro letture professionali di cartomanzia per guidarti nei momenti di incertezza e scoperta.</p>
+    </div>
+    <div class="grid g3">
+      {% for s in services %}
+      <a class="card reveal" href="{{ s.link }}" style="text-decoration:none;color:inherit">
+        {% if s.image %}<div class="media"><img src="{{ thumb(s.image) }}" alt="" loading="lazy" width="400" height="300"></div>{% endif %}
+        <div class="body"><span class="tag">Consulto</span><h3>{{ s.title }}</h3>
+          <p>{{ (s.description | striptags)[:150] }}{% if s.description|length > 150 %}…{% endif %}</p>
+          <span class="more">Scopri di più</span></div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="center" style="margin-top:2.5rem">
+      <ul class="checks" style="max-width:640px;margin:0 auto 2rem;text-align:left">
+        <li>Consulenze di tarocchi, sibille e oracoli</li><li>Corsi</li><li>Trattamenti reiki</li><li>Rituali</li>
+        <li>Lettura della matrice</li><li>Theta healing</li><li>Fiori di Bach</li>
+      </ul>
+      <a class="btn btn-line" href="/i-miei-servizi/">Tutti i servizi</a>
+    </div>
+  </div>
+</section>
+
+<section class="dark stars" id="prova-carte">
+  <div class="wrap tarot">
+    <div class="reveal">
+      <span class="eyebrow">Prova una domanda gratuita</span>
+      <h2>Pensa a una domanda che ti sta a cuore</h2>
+      <p class="lead">Scrivi i tuoi dati e la tua domanda, poi gira le carte e svela la risposta che hanno da darti i miei tarocchi.</p>
+      <form class="tarot-form" onsubmit="return false" aria-label="Prova gratuita dei tarocchi">
+        <div><label for="t-nome">Nome</label><input id="t-nome" placeholder="Il tuo nome" autocomplete="given-name"></div>
+        <div><label for="t-nascita">Data di nascita</label><input id="t-nascita" type="date"></div>
+        <div><label for="t-dom">Domanda</label><input id="t-dom" placeholder="Pensa a una domanda…"></div>
+      </form>
+      <p class="note" style="color:#bfb0d1;margin-top:1rem">Poi clicca su una carta per scoprire il messaggio dei Tarocchi.</p>
+    </div>
+    <div>
+      <div class="cards3" id="cards3"></div>
+      <div class="center" style="margin-top:1.6rem"><button class="btn btn-ghost" type="button" id="new-reading">🔮 Nuova lettura</button></div>
+      <p class="center note" style="color:#bfb0d1;margin-top:1rem">Vuoi una lettura completa? <a href="/lettura-dei-tarocchi-con-risposta-scritta/">Fai le tue 7 domande</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="chi-sono">
+  <div class="wrap split">
+    <div class="reveal"><img class="photo" src="{{ media('/wp-content/uploads/2024/11/jessica1.png') }}" alt="Jessica Bosco" loading="lazy" width="560" height="560"></div>
+    <div class="reveal">
+      <span class="eyebrow">Chi sono</span>
+      <h2>Ciao! Sono Jessica, cartomante e consulente spirituale</h2>
+      <p class="lead">Benvenuto nel mio mondo di energia e intuizione!</p>
+      <p>Mi chiamo Jessica e sono una cartomante con anni di esperienza nell’arte dei tarocchi e della divinazione. Attraverso le carte, ti aiuto a trovare risposte, chiarezza e guida in momenti di dubbio o trasformazione.</p>
+      <p>Che si tratti di amore, lavoro, relazioni o crescita personale, le mie letture sono pensate per offrirti supporto e nuove prospettive. Con sensibilità e dedizione, ti accompagno nel tuo percorso, illuminando il cammino con saggezza e connessione spirituale.</p>
+      <div class="btn-row"><a class="btn" href="/chi-sono/">La mia storia</a><a class="btn btn-line" href="{{ S.instagram }}" target="_blank" rel="noopener">Seguimi su Instagram</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="corsi">
+  <div class="wrap split rev">
+    <div class="reveal"><img class="photo" src="{{ media('/wp-content/uploads/2024/11/tarocchi.webp') }}" alt="Carte dei tarocchi illustrate" loading="lazy" width="560" height="560"></div>
+    <div class="reveal">
+      <span class="eyebrow">Benvenuti nel mio mondo di magia e consapevolezza</span>
+      <h2>I miei corsi</h2>
+      <p>Attraverso i miei corsi e consulenze aiuto le persone a scoprire il loro percorso unico nella vita, trovando risposte e chiarezza grazie alla saggezza dei tarocchi e alla connessione con l'energia universale.</p>
+      <h4>Corsi Registri Akashici</h4>
+      <p>Impara a connetterti con i registri akashici, una dimensione energetica che racchiude tutte le esperienze e le informazioni della tua anima.</p>
+      <h4>Corsi per leggere Oracoli e Tarocchi</h4>
+      <p>Ti guiderò passo dopo passo a comprendere i segreti delle carte e a usarle come strumento per interpretare messaggi profondi e simbolici.</p>
+      {% if courses %}<ul class="checks" style="grid-template-columns:1fr">
+        {% for l in courses.links %}<li><a href="{{ l.link }}">{{ l.text }}</a></li>{% endfor %}</ul>{% endif %}
+      <a class="btn btn-gold" href="/corso-degli-oracoli/">Scopri il Corso degli Oracoli</a>
+    </div>
+  </div>
+</section>
+
+{% if testimonials %}
+<section id="testimonianze">
+  <div class="wrap">
+    <div class="head center reveal"><span class="eyebrow">Testimonianze</span><h2>Cosa dicono di me</h2>
+      <p class="lead">Scorri le parole di chi ha già fatto un percorso con me.</p></div>
+    <div class="strip" tabindex="0" aria-label="Testimonianze, scorri orizzontalmente">
+      {% for t in testimonials %}<figure><img src="{{ thumb(t) }}" alt="Testimonianza di una cliente" loading="lazy" width="300" height="440"></figure>{% endfor %}
+    </div>
+    <div class="center"><a class="btn btn-line" href="/cosa-dicono-di-me/">Leggi tutte le testimonianze</a></div>
+  </div>
+</section>
+{% endif %}
+
+<section class="paper" id="blog">
+  <div class="wrap">
+    <div class="head center reveal"><span class="eyebrow">Il blog di Jessica Bosco</span><h2>Cartomanzia, tarocchi e spiritualità</h2>
+      <p class="lead">Approfondimenti sulle letture, significati delle carte, cristalli e consigli per affrontare le sfide quotidiane con consapevolezza.</p></div>
+    <div class="grid g3">
+      {% for p in latest %}
+      <a class="card reveal" href="/{{ p.slug }}/" style="text-decoration:none;color:inherit">
+        <div class="media"><img src="{{ thumb(p.image) }}" alt="" loading="lazy" width="400" height="300"></div>
+        <div class="body"><span class="tag">{{ p.cats[0] if p.cats else 'Blog' }}</span><h3>{{ p.title }}</h3><p>{{ p.excerpt[:120] }}…</p><span class="more">Leggi</span></div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="center" style="margin-top:2.5rem"><a class="btn" href="/blog/">Vai al blog</a></div>
+  </div>
+</section>
+
+<section id="contatti">
+  <div class="wrap">
+    <div class="cta-box dark stars reveal">
+      <div>
+        <span class="eyebrow">Contatti</span>
+        <h2>Ciao, sono Jessica, cartomante e insegnante di tarocchi</h2>
+        <p class="lead" style="margin:0">Se desideri un consulto o maggiori informazioni sui miei corsi, scrivimi. Sarò felice di guidarti nel mondo dei tarocchi e di rispondere alle tue domande con professionalità e discrezione.</p>
+      </div>
+      <div class="btn-row" style="flex-direction:column">
+        <a class="btn btn-wa" href="{{ wa() }}" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+        <a class="btn btn-ghost" href="/contatti/">Inviami un'email</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

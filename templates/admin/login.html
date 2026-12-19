@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_m.html" import hidden with context %}
+{% block title %}Accesso amministrazione{% endblock %}
+{% block main %}
+<section><div class="narrow" style="max-width:420px">
+  <h1 style="font-size:2.2rem">Area di Jessica</h1>
+  <form class="form" method="post">{{ hidden() }}
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <div><label for="pw">Password</label><input id="pw" type="password" name="password" required autocomplete="current-password"></div>
+    <button class="btn btn-gold">Entra</button></form>
+</div></section>
+{% endblock %}

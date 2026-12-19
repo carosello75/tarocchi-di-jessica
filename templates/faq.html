@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_m.html" import phero, cta with context %}
+{% block title %}Domande frequenti – Tarocchi di Jessica{% endblock %}
+{% block head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for i in faq %}{"@type":"Question","name":{{ i.q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ i.a|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>{% endblock %}
+{% block main %}
+{{ phero('Domande frequenti', faq|length ~ ' risposte', 'Tutto quello che ti serve per muoverti nel sito, prenotare, pagare e accedere ai corsi.') }}
+<section><div class="narrow faq">
+  {% for cat, items in cats.items() %}
+  <h2 style="margin-top:2rem">{{ cat }}</h2>
+  {% for i in items %}<details><summary>{{ i.q }}</summary><p>{{ i.a }}</p>{% if i.link %}<p><a href="{{ i.link|replace('/blog/?cat=', '/blog/' if STATIC else '/blog/?cat=') }}">{{ i.label or 'Vai' }} →</a></p>{% endif %}</details>{% endfor %}
+  {% endfor %}
+</div></section>
+{{ cta() }}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "_legal.html" %}
+{% block title %}Privacy Policy – Tarocchi di Jessica{% endblock %}
+{% block legal_title %}Privacy Policy{% endblock %}
+{% block legal %}
+<h2>Titolare del trattamento</h2>
+<p>{{ S.titolare }} – “Tarocchi di Jessica”. Email: <a href="mailto:{{ S.email }}">{{ S.email }}</a>.</p>
+<h2>Quali dati raccogliamo</h2>
+<p>Solo i dati che inserisci volontariamente nei moduli del sito: nome, cognome, email, telefono, le domande o il messaggio che scrivi e, per gli ordini, il servizio scelto e l'importo. Non raccogliamo dati della carta di pagamento: i pagamenti online sono gestiti da Stripe sulle sue pagine protette.</p>
+<h2>Perché li usiamo</h2>
+<ul><li>rispondere alle tue richieste e svolgere il consulto, il rituale o il corso che hai richiesto (esecuzione di un contratto o di misure precontrattuali);</li>
+<li>inviarti le email di conferma e le informazioni sul servizio;</li>
+<li>adempiere a obblighi di legge, ad esempio fiscali.</li></ul>
+<h2>Con chi li condividiamo</h2>
+<ul><li><strong>Stripe</strong>, per i pagamenti online (<a href="https://stripe.com/it/privacy" target="_blank" rel="noopener">privacy di Stripe</a>);</li>
+<li><strong>Google (Gmail)</strong>, per l'invio e la ricezione delle email;</li>
+<li><strong>WhatsApp</strong>, solo se scegli tu di scriverci o di inviare l'ordine dei Fiori di Bach tramite WhatsApp;</li>
+<li>il fornitore di hosting del sito.</li></ul>
+<h2>Per quanto tempo</h2>
+<p>Per il tempo necessario a fornire il servizio e, per i dati legati ai pagamenti, per il periodo previsto dalla legge.</p>
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento o opporti, scrivendo a <a href="mailto:{{ S.email }}">{{ S.email }}</a>. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali.</p>
+<h2>Cookie</h2>
+<p>Il sito usa solo cookie tecnici. Dettagli nella <a href="/cookie-policy-ue/">Cookie Policy</a>.</p>
+{% endblock %}

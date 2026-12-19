@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_m.html" import phero, cta with context %}
+{% block title %}{{ page.seo_title or page.title }} – Tarocchi di Jessica{% endblock %}
+{% block desc %}{{ page.seo_desc or (page.html|striptags)[:155] }}{% endblock %}
+{% block main %}
+{{ phero(page.title, eyebrow or 'Tarocchi di Jessica', lead) }}
+<section><div class="narrow">
+  {% if private %}<div class="alert ok">Sei nell'area corsi come <strong>{{ '{{EMAIL}}' if STATIC else session.get('corso_email', 'amministratrice') }}</strong>. <a href="/area-riservata/esci/">Esci</a></div>{% endif %}
+  {% if hero_img %}<img src="{{ hero_img }}" alt="{{ page.title }}" class="reveal" style="border-radius:var(--radius-lg);margin:0 auto 2.5rem;max-height:560px;object-fit:cover" width="780" height="560">{% endif %}
+  <article class="prose">{{ page.html|safe }}</article>
+</div></section>
+{% if not private %}{{ cta() }}{% endif %}
+{% endblock %}

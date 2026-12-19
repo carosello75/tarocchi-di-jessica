@@ -1,0 +1,402 @@
+[
+ {
+  "cat": "Navigazione",
+  "q": "Come è organizzato il sito?",
+  "a": "La home ti presenta tutto scorrendo verso il basso: chi sono, i servizi, la prova gratuita con le carte, i corsi, le testimonianze, il blog e i contatti. In alto trovi il menu per andare dritta alle pagine principali.",
+  "link": "/#servizi",
+  "label": "Inizia dai servizi",
+  "k": "sito organizzato struttura menu dove trovo navigare home scorrere"
+ },
+ {
+  "cat": "Navigazione",
+  "q": "Dove trovo il menu sul telefono?",
+  "a": "Sul cellulare il menu è dietro l'icona con le tre lineette in alto a destra. Toccala per aprire tutte le voci; toccala di nuovo per chiuderlo.",
+  "link": "/",
+  "label": "Torna alla home",
+  "k": "menu telefono cellulare smartphone tre lineette hamburger mobile navigazione"
+ },
+ {
+  "cat": "Navigazione",
+  "q": "Come torno all'inizio della pagina?",
+  "a": "Tocca il logo 'Tarocchi di Jessica' in alto a sinistra per tornare alla home, oppure scorri verso l'alto: il menu resta sempre visibile.",
+  "link": "/",
+  "label": "Vai alla home",
+  "k": "tornare inizio home logo su scorrere alto"
+ },
+ {
+  "cat": "Navigazione",
+  "q": "Cosa trovo scorrendo la home?",
+  "a": "In ordine: la presentazione di Jessica, l'avviso importante sui pagamenti, i servizi, la prova gratuita delle 3 carte, la sezione chi sono, i corsi, le testimonianze, gli ultimi articoli del blog e i contatti.",
+  "link": "/#servizi",
+  "label": "Scorri ai servizi",
+  "k": "home scorrendo sezioni cosa c'è contenuto pagina principale"
+ },
+ {
+  "cat": "Navigazione",
+  "q": "Posso ingrandire il testo del sito?",
+  "a": "Sì. In fondo a ogni pagina, nel piè di pagina, trovi i pulsanti di accessibilità: testo più grande, contrasto alto e link sottolineati.",
+  "link": "#accessibilita",
+  "label": "Apri accessibilità",
+  "k": "ingrandire testo grande leggere accessibilità contrasto vista"
+ },
+ {
+  "cat": "Navigazione",
+  "q": "Dove sono tutte le domande frequenti?",
+  "a": "Le trovi tutte raccolte nella pagina Domande frequenti, divise per argomento.",
+  "link": "/domande-frequenti/",
+  "label": "Domande frequenti",
+  "k": "domande frequenti faq tutte elenco aiuto"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Che tipi di consulto offri?",
+  "a": "Puoi scegliere il consulto al telefono, la lettura con 7 domande e risposta scritta, e diverse stese speciali (della settimana, Croce Celtica, Chakra, Karma familiare, Vite precedenti, Zingara, Doni e scopo della vita).",
+  "link": "/i-miei-servizi/",
+  "label": "Vedi tutti i servizi",
+  "k": "tipi consulto servizi offri cosa fai letture stese"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Come prenoto un consulto al telefono?",
+  "a": "Vai su 'Contattami ora', scegli la cartomante (Jessica o Sibilla) e premi 'Prenota'. Compili nome e contatti e poi paghi online in modo sicuro. Dopo il pagamento Jessica ti scrive con le sue disponibilità.",
+  "link": "/contattami-ora/",
+  "label": "Prenota al telefono",
+  "k": "prenotare consulto telefono chiamata telefonico appuntamento parlare chiamare sentire voce prenotazione"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Quanto costa il consulto al telefono?",
+  "a": "Con Jessica il consulto telefonico costa {telefono_jessica}, con Sibilla {telefono_sibilla}. La durata è di circa {durata_telefono}.",
+  "link": "/contattami-ora/",
+  "label": "Vedi i prezzi",
+  "k": "costo prezzo quanto costa telefono consulto chiamata euro"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Quanto dura un consulto telefonico?",
+  "a": "Circa {durata_telefono}. Jessica non guarda il cronometro: l'obiettivo è aiutarti a trovare le risposte che cerchi.",
+  "link": "/consulto-al-telefono/",
+  "label": "Dettagli consulto",
+  "k": "durata quanto dura minuti tempo telefono"
+ },
+ {
+  "cat": "Consulti",
+  "q": "In che orari posso parlare con Jessica?",
+  "a": "Jessica fissa gli appuntamenti {orari_jessica}. Ti consiglia di contattarla prima di pagare per verificare la disponibilità.",
+  "link": "/contattami-ora/",
+  "label": "Contattami ora",
+  "k": "orari giorni quando disponibile orario appuntamento jessica"
+ },
+ {
+  "cat": "Consulti",
+  "q": "E se non riesco negli orari di Jessica?",
+  "a": "Puoi scegliere Sibilla, l'operatrice formata da Jessica, disponibile {orari_sibilla}. Oppure la formula delle 7 domande con risposta scritta, che non richiede appuntamento.",
+  "link": "/contattami-ora/",
+  "label": "Scegli Sibilla",
+  "k": "sera serale orari diversi non riesco sibilla alternativa"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Chi è Sibilla?",
+  "a": "Sibilla è una cartomante che ha seguito i corsi di Jessica ed è stata formata personalmente da lei. Risponde la sera, su appuntamento.",
+  "link": "/contattami-ora/",
+  "label": "Conosci Sibilla",
+  "k": "sibilla chi operatrice sorella cartomante"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Come funziona la lettura con 7 domande?",
+  "a": "Compili il modulo con i tuoi dati e le tue 7 domande, poi paghi online. Jessica ti invia le risposte in {tempi_risposta_scritta}. Nei periodi con tante richieste può volerci qualche giorno in più.",
+  "link": "/lettura-dei-tarocchi-con-risposta-scritta/",
+  "label": "Scrivi le tue domande",
+  "k": "7 domande sette scritta risposta lettura scritto email audio"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Quanto costa il consulto scritto?",
+  "a": "Il consulto con 7 domande e risposta scritta costa {consulto_scritto}.",
+  "link": "/consulto-7-domande/",
+  "label": "Dettagli",
+  "k": "costo prezzo consulto scritto 7 domande quanto"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Posso fare domande sulla salute?",
+  "a": "No: puoi chiedere tutto tranne domande strettamente legate alla salute, perché Jessica non è un medico.",
+  "link": "/consulto-7-domande/",
+  "label": "Leggi le regole",
+  "k": "salute malattia medico domande vietate cosa chiedere"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Chi può richiedere un consulto?",
+  "a": "Il consulto telefonico è riservato alle donne, e ogni consulenza è vietata alle minorenni.",
+  "link": "/consulto-al-telefono/",
+  "label": "Leggi i dettagli",
+  "k": "chi può uomini donne minorenni età requisiti"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Cosa sono le stese speciali?",
+  "a": "Sono letture tematiche: la Stesa della settimana, della Croce Celtica, del Controllo dei Chakra, del Karma familiare, delle Vite precedenti, della Zingara e dei Doni e lo scopo della vita. Ognuna ha la sua pagina con la spiegazione.",
+  "link": "/i-miei-servizi/",
+  "label": "Scopri le stese",
+  "k": "stese speciali stesa croce celtica chakra karma zingara vite precedenti"
+ },
+ {
+  "cat": "Consulti",
+  "q": "Qual è il consulto giusto per la prima volta?",
+  "a": "Per conoscervi Jessica consiglia il consulto al telefono: è ideale per instaurare dialogo e fiducia. Se preferisci scrivere, la lettura con 7 domande è un ottimo inizio.",
+  "link": "/consulto-al-telefono/",
+  "label": "Consulto al telefono",
+  "k": "prima volta consiglio quale scegliere iniziare nuova"
+ },
+ {
+  "cat": "Pagamenti",
+  "q": "Come posso pagare?",
+  "a": "Online con carta di credito o debito, Apple Pay e Google Pay tramite Stripe, il circuito di pagamento sicuro. Per alcuni servizi puoi anche scegliere bonifico o Postepay contattando Jessica per i dati aggiornati.",
+  "link": "/paga-il-tuo-consulto/",
+  "label": "Pagina pagamenti",
+  "k": "pagare pagamento carta metodi apple pay google pay stripe pago paghi pagamenti"
+ },
+ {
+  "cat": "Pagamenti",
+  "q": "Il pagamento online è sicuro?",
+  "a": "Sì. Il pagamento avviene sulla pagina protetta di Stripe: i dati della tua carta non passano mai dal sito di Jessica.",
+  "link": "/paga-il-tuo-consulto/",
+  "label": "Vai al pagamento",
+  "k": "sicuro sicurezza truffa dati carta protetto stripe"
+ },
+ {
+  "cat": "Pagamenti",
+  "q": "La carta Postepay è cambiata?",
+  "a": "Sì, la carta Postepay usata per pagamenti e ricariche è stata cambiata. Non fare ricariche sulla vecchia carta: contatta Jessica per ricevere i dati nuovi e corretti.",
+  "link": "/#avviso",
+  "label": "Leggi l'avviso",
+  "k": "postepay carta cambiata nuova ricarica vecchia avviso"
+ },
+ {
+  "cat": "Pagamenti",
+  "q": "Posso pagare con bonifico?",
+  "a": "Sì. Al momento dell'acquisto scegli 'Bonifico / Postepay': riceverai un'email con le istruzioni. Per i dati aggiornati contatta Jessica su WhatsApp o via email.",
+  "link": "/contatti/",
+  "label": "Contatta Jessica",
+  "k": "bonifico iban banca postepay p2p ricarica postepay pagare"
+ },
+ {
+  "cat": "Pagamenti",
+  "q": "Cosa succede dopo che ho pagato?",
+  "a": "Ricevi un'email di conferma. Per il telefono Jessica ti scrive con le disponibilità; per il consulto scritto ricevi le risposte nei tempi indicati; per il corso ricevi subito il link di accesso.",
+  "link": "/i-miei-servizi/",
+  "label": "I servizi",
+  "k": "dopo pagato pagamento conferma email cosa succede ricevuta"
+ },
+ {
+  "cat": "Pagamenti",
+  "q": "Devo inviare la ricevuta del pagamento?",
+  "a": "Se paghi con carta online non serve: la conferma arriva in automatico. Se paghi con bonifico o Postepay, invia la ricevuta a Jessica via WhatsApp o email.",
+  "link": "https://wa.me/{whatsapp}",
+  "label": "Invia su WhatsApp",
+  "k": "ricevuta inviare copia pagamento whatsapp"
+ },
+ {
+  "cat": "Pagamenti",
+  "q": "Non ho ricevuto l'email di conferma, cosa faccio?",
+  "a": "Controlla anche nella cartella spam o promozioni. Se non la trovi, scrivi a Jessica su WhatsApp indicando nome ed email usati per il pagamento.",
+  "link": "https://wa.me/{whatsapp}",
+  "label": "Scrivi su WhatsApp",
+  "k": "email non arrivata conferma spam non ricevuto"
+ },
+ {
+  "cat": "Rituali",
+  "q": "Che rituali offri?",
+  "a": "Rituale di Addolcimento, di Pulizia energetica, di Richiamo dell'anima gemella, di Ritorno di coppia e il rituale per farti contattare da una persona che desideri.",
+  "link": "/ritualistica/",
+  "label": "Vedi i rituali",
+  "k": "rituali rituale ritualistica quali offri"
+ },
+ {
+  "cat": "Rituali",
+  "q": "Come richiedo un rituale?",
+  "a": "Apri la pagina Ritualistica, leggi la descrizione del rituale che ti interessa e premi 'Richiedi il rituale' per pagare online. Poi Jessica ti contatta.",
+  "link": "/ritualistica/",
+  "label": "Ritualistica",
+  "k": "richiedere rituale comprare acquistare come"
+ },
+ {
+  "cat": "Rituali",
+  "q": "Cos'è il rituale di pulizia energetica?",
+  "a": "È un rituale svolto con tecniche di Theta healing, reiki e genesa cristal, per pulire energeticamente da ganci, malocchi, malelingue e negatività.",
+  "link": "/ritualistica/#rituale-di-pulizia-energetica",
+  "label": "Leggi di più",
+  "k": "pulizia energetica malocchio negatività theta reiki"
+ },
+ {
+  "cat": "Rituali",
+  "q": "Il rituale di ritorno di coppia è un legamento?",
+  "a": "No. È una richiesta mandata all'universo, come una preghiera: non è un legamento.",
+  "link": "/ritualistica/#rituale-di-ritorno-di-coppia",
+  "label": "Leggi di più",
+  "k": "ritorno coppia legamento ex amore tornare"
+ },
+ {
+  "cat": "Rituali",
+  "q": "Quanto costa un rituale?",
+  "a": "Il prezzo del rituale lo vedi sulla pagina di pagamento sicuro che si apre quando premi 'Richiedi il rituale'. Se hai dubbi su quale rituale scegliere, chiedi prima a Jessica su WhatsApp.",
+  "link": "/ritualistica/",
+  "label": "Vedi i rituali",
+  "k": "costo prezzo quanto costa rituale rituali euro"
+ },
+ {
+  "cat": "Fiori di Bach",
+  "q": "Cosa sono i Fiori di Bach?",
+  "a": "Sono rimedi floreali individuati negli anni '30 dal Dr. Edward Bach, che lavorano sulle emozioni negative per riportare equilibrio e serenità. Non curano le malattie.",
+  "link": "/fiori-di-bach/",
+  "label": "Scopri i fiori",
+  "k": "fiori bach cosa sono rimedi floreali"
+ },
+ {
+  "cat": "Fiori di Bach",
+  "q": "Come ordino i Fiori di Bach?",
+  "a": "Nella pagina Fiori di Bach tocca 'Scegli' sui fiori che fanno per te (fino a 5), compila i tuoi dati e premi 'Invia ordine via WhatsApp': si apre WhatsApp con il messaggio già pronto per Jessica.",
+  "link": "/fiori-di-bach/#ordina",
+  "label": "Ordina i fiori",
+  "k": "ordinare fiori bach comprare whatsapp bouquet"
+ },
+ {
+  "cat": "Fiori di Bach",
+  "q": "Quanti fiori posso scegliere?",
+  "a": "Jessica consiglia di scegliere al massimo 4 o 5 fiori per creare il tuo bouquet personale.",
+  "link": "/fiori-di-bach/",
+  "label": "Crea il bouquet",
+  "k": "quanti fiori massimo scegliere bouquet"
+ },
+ {
+  "cat": "Fiori di Bach",
+  "q": "Come si prendono le gocce?",
+  "a": "Per gli adulti la pagina indica 4 gocce da 1 a 3 volte al giorno, sotto la lingua. Trovi tutti i dettagli nella sezione dedicata.",
+  "link": "/fiori-di-bach/#dosaggio",
+  "label": "Leggi il dosaggio",
+  "k": "gocce dosaggio quante volte prendere come si usano"
+ },
+ {
+  "cat": "Corsi",
+  "q": "Che corsi ci sono?",
+  "a": "È disponibile il Corso degli Oracoli. Sono in preparazione il Corso dei Cristalli, il Corso delle Sibille e il Corso dei Tarocchi.",
+  "link": "/#corsi",
+  "label": "Vedi i corsi",
+  "k": "corsi corso imparare insegnare lezioni"
+ },
+ {
+  "cat": "Corsi",
+  "q": "Come funziona il Corso degli Oracoli?",
+  "a": "È un corso in video registrati che segui con i tuoi tempi. Ricevi anche un manuale in PDF ed esercizi pratici. Costo {corso_oracoli}.",
+  "link": "/corso-degli-oracoli/",
+  "label": "Dettagli corso",
+  "k": "corso oracoli come funziona video manuale prezzo"
+ },
+ {
+  "cat": "Corsi",
+  "q": "Come accedo al corso che ho acquistato?",
+  "a": "Dopo l'acquisto ricevi un'email con il link di accesso. Puoi anche andare su 'Area riservata', inserire la tua email e ricevere un nuovo link.",
+  "link": "/area-riservata/",
+  "label": "Area riservata",
+  "k": "accedere corso acquistato login password area riservata link"
+ },
+ {
+  "cat": "Corsi",
+  "q": "Ho perso il link del corso, come faccio?",
+  "a": "Vai in Area riservata e inserisci l'email usata per l'acquisto: ti arriva un nuovo link di accesso. Non serve nessuna password.",
+  "link": "/area-riservata/",
+  "label": "Ricevi il link",
+  "k": "perso link corso password dimenticata accesso"
+ },
+ {
+  "cat": "Blog",
+  "q": "Cosa trovo nel blog?",
+  "a": "Articoli su tarocchi e stese, il significato dei cristalli (ametista, quarzo rosa, fluorite e altri), gli angeli dei segni zodiacali e le testimonianze.",
+  "link": "/blog/",
+  "label": "Vai al blog",
+  "k": "blog articoli leggere cristalli angeli segni oroscopo"
+ },
+ {
+  "cat": "Blog",
+  "q": "Come cerco un articolo nel blog?",
+  "a": "Nella pagina del blog usa i filtri in alto (Stese, Cristalli, Angeli e segni, Corsi, Consulti) per vedere solo gli articoli che ti interessano.",
+  "link": "/blog/",
+  "label": "Apri il blog",
+  "k": "cercare articolo filtro categoria blog"
+ },
+ {
+  "cat": "Blog",
+  "q": "Dove trovo l'angelo del mio segno zodiacale?",
+  "a": "Nel blog, filtro 'Angeli e segni': c'è un articolo per ogni segno, dall'Ariete ai Pesci.",
+  "link": "/blog/?cat=angeli",
+  "label": "Angeli e segni",
+  "k": "angelo segno zodiacale zodiaco oroscopo ariete toro pesci"
+ },
+ {
+  "cat": "Blog",
+  "q": "Dove leggo le testimonianze?",
+  "a": "Le trovi in home nella sezione Testimonianze e nell'articolo 'Cosa dicono di me'.",
+  "link": "/#testimonianze",
+  "label": "Testimonianze",
+  "k": "testimonianze recensioni opinioni cosa dicono clienti"
+ },
+ {
+  "cat": "Contatti",
+  "q": "Come contatto Jessica?",
+  "a": "Puoi scriverle su WhatsApp con il pulsante verde in basso a destra, oppure inviarle un'email dal modulo della pagina Contatti.",
+  "link": "/contatti/",
+  "label": "Vai ai contatti",
+  "k": "contattare contatto scrivere jessica email whatsapp telefono"
+ },
+ {
+  "cat": "Contatti",
+  "q": "Qual è il numero WhatsApp?",
+  "a": "Il numero WhatsApp di Jessica è {telefono_visibile}. Il pulsante verde in basso a destra apre la chat direttamente.",
+  "link": "https://wa.me/{whatsapp}",
+  "label": "Apri WhatsApp",
+  "k": "numero whatsapp telefono cellulare"
+ },
+ {
+  "cat": "Contatti",
+  "q": "Jessica è su Instagram?",
+  "a": "Sì, la trovi su Instagram come @tarocchidijessica: lì racconta storie sul suo lavoro e sulla sua famiglia.",
+  "link": "{instagram}",
+  "label": "Apri Instagram",
+  "k": "instagram social seguire profilo"
+ },
+ {
+  "cat": "Contatti",
+  "q": "Chi è Jessica?",
+  "a": "Jessica Bosco è cartomante, operatrice olistica qualificata, tarot coach e insegnante di tarocchi, sibille e oracoli, master reiki, maestra di registri akashici e theta healer. È anche mamma di cinque figli.",
+  "link": "/chi-sono/",
+  "label": "Chi sono",
+  "k": "chi è jessica bosco presentazione biografia esperienza"
+ },
+ {
+  "cat": "Contatti",
+  "q": "Posso provare gratis?",
+  "a": "Sì: in home trovi la prova gratuita. Pensa a una domanda, scrivila e gira le 3 carte per leggere il messaggio dei tarocchi.",
+  "link": "/#prova-carte",
+  "label": "Prova le 3 carte",
+  "k": "gratis gratuito prova provare carte domanda gratuita"
+ },
+ {
+  "cat": "Privacy",
+  "q": "Come vengono trattati i miei dati?",
+  "a": "I dati che inserisci nei moduli servono solo a rispondere alla tua richiesta. Trovi tutti i dettagli nella Privacy Policy.",
+  "link": "/privacy-policy-2/",
+  "label": "Privacy Policy",
+  "k": "dati privacy gdpr trattamento riservatezza"
+ },
+ {
+  "cat": "Privacy",
+  "q": "Il sito usa cookie?",
+  "a": "Il sito usa solo cookie tecnici necessari al funzionamento (ad esempio per ricordare le tue scelte). Nessun cookie pubblicitario o di profilazione.",
+  "link": "/cookie-policy-ue/",
+  "label": "Cookie Policy",
+  "k": "cookie tracciamento pubblicità banner"
+ }
+]

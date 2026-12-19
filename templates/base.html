@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ S.nome_sito }} – Cartomanzia, tarocchi e crescita spirituale{% endblock %}</title>
+<meta name="description" content="{% block desc %}Jessica Bosco, cartomante e operatrice olistica: consulti di tarocchi al telefono e con risposta scritta, rituali, Fiori di Bach e corsi di oracoli.{% endblock %}">
+<link rel="canonical" href="{{ SITE_URL }}{{ path }}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{{ S.nome_sito }}">
+<meta property="og:title" content="{{ self.title() }}"><meta property="og:description" content="{{ self.desc() }}">
+<meta property="og:image" content="{{ SITE_URL }}{% block ogimg %}{{ media('/wp-content/uploads/2025/01/jessica-bosco-.png') }}{% endblock %}">
+<meta name="theme-color" content="#140c22">
+<link rel="icon" href="{{ media('/wp-content/uploads/2024/11/cropped-Charmed-.png') }}">
+<link rel="preload" href="/static/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/site.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+{% if DEMO %}<div style="background:linear-gradient(90deg,#d8b46a,#f0d79c);color:#140c22;text-align:center;font-size:.85rem;padding:.45rem 1rem;font-weight:500">✨ Anteprima del nuovo sito di Tarocchi di Jessica · versione demo: i moduli e i pagamenti sono disattivati</div>{% endif %}
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Tarocchi di Jessica, home">
+      <img src="{{ media('/wp-content/uploads/2024/11/Charmed-.png') }}" alt="" width="42" height="42">
+      <span><b>Tarocchi di Jessica</b><small>Jessica Bosco</small></span>
+    </a>
+    <button class="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      {% set nav = [('/', 'Home'), ('/i-miei-servizi/', 'Servizi'), ('/chi-sono/', 'Chi sono'), ('/ritualistica/', 'Rituali'), ('/fiori-di-bach/', 'Fiori di Bach'), ('/blog/', 'Blog'), ('/contatti/', 'Contatti')] %}
+      {% for href, label in nav %}<li><a href="{{ href }}"{% if path == href %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
+      <li><a class="btn btn-gold btn-sm" href="/contattami-ora/">Prenota un consulto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">{% block main %}{% endblock %}</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>Tarocchi di Jessica</h4>
+        <p>Un progetto dedicato alla cartomanzia, ai percorsi spirituali e alla crescita personale.</p>
+        <p style="font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--gold-2)">“Quando il soffio spegne la candela, una nuova luce si accende nella tua anima.”</p>
+        <div class="social">
+          <a href="{{ S.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.2 5.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
+          <a href="{{ wa() }}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></a>
+          <a href="mailto:{{ S.email }}" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.4L4 7.2V17h16V7.2l-8 5.2zM5.2 7l6.8 4.4L18.8 7H5.2z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Consulti</h4><ul>
+        <li><a href="/contattami-ora/">Consulto al telefono</a></li>
+        <li><a href="/lettura-dei-tarocchi-con-risposta-scritta/">7 domande con risposta</a></li>
+        <li><a href="/i-miei-servizi/">Stese speciali</a></li>
+        <li><a href="/ritualistica/">Ritualistica</a></li>
+        <li><a href="/fiori-di-bach/">Fiori di Bach</a></li></ul></div>
+      <div><h4>Scopri</h4><ul>
+        <li><a href="/chi-sono/">Chi sono</a></li>
+        <li><a href="/corso-degli-oracoli/">Corso degli Oracoli</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/domande-frequenti/">Domande frequenti</a></li>
+        <li><a href="/area-riservata/">Area riservata corsi</a></li></ul></div>
+      <div id="accessibilita"><h4>Contatti</h4><ul>
+        <li><a href="{{ wa() }}" target="_blank" rel="noopener">WhatsApp {{ S.telefono_visibile }}</a></li>
+        <li><a href="mailto:{{ S.email }}">{{ S.email }}</a></li>
+        <li><a href="/contatti/">Scrivimi</a></li></ul>
+        <div class="a11y-bar" aria-label="Accessibilità">
+          <button type="button" data-a11y="big">A+ Testo</button>
+          <button type="button" data-a11y="contrast">Contrasto</button>
+          <button type="button" data-a11y="links">Link</button>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {{ year }} Tarocchi di Jessica · {{ S.titolare }}. Le consulenze hanno finalità di orientamento personale e non sostituiscono pareri medici, legali o finanziari.</span>
+      <span><a href="/privacy-policy-2/">Privacy</a> · <a href="/cookie-policy-ue/">Cookie</a> · <a href="/termini-e-condizioni/">Termini</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="floats">
+  <button class="fab fab-ai" id="ai-open" aria-label="Apri l'assistente virtuale" aria-controls="ai" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 4.4L18 8l-4.4 1.6L12 14l-1.6-4.4L6 8l4.4-1.6L12 2zm6 10l.9 2.1L21 15l-2.1.9L18 18l-.9-2.1L15 15l2.1-.9L18 12zM7 14l1.2 2.8L11 18l-2.8 1.2L7 22l-1.2-2.8L3 18l2.8-1.2L7 14z"/></svg>
+  </button>
+  <a class="fab fab-wa" href="{{ wa() }}" target="_blank" rel="noopener" aria-label="Scrivi a Jessica su WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg>
+  </a>
+</div>
+
+<section class="ai" id="ai" data-wa="{{ S.whatsapp }}" role="dialog" aria-label="Assistente virtuale" aria-modal="false">
+  <div class="ai-head">
+    <img src="{{ thumb(media('/wp-content/uploads/2024/11/jessica.webp')) }}" alt="" width="40" height="40">
+    <div><b>L'assistente di Jessica</b><small>Ti aiuto a trovare tutto sul sito</small></div>
+    <button type="button" id="ai-close" aria-label="Chiudi">×</button>
+  </div>
+  <div class="ai-log" id="ai-log" aria-live="polite"></div>
+  <form class="ai-form" id="ai-form" autocomplete="off">
+    <label class="sr-only" for="ai-q">Scrivi la tua domanda</label>
+    <input id="ai-q" placeholder="Scrivi una domanda… es. come pago?" maxlength="200">
+    <button aria-label="Invia"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button>
+  </form>
+</section>
+
+{% if S.popup.attivo and POPUP %}
+<div class="modal" id="popup" hidden data-days="{{ S.popup.giorni_cookie }}">
+  <div class="box prose">{{ POPUP.html | replace('<a href="">entra nel sito</a>', '') | safe }}
+    <button class="btn btn-gold" type="button" data-close>✨ Entra nel sito</button></div>
+</div>
+{% endif %}
+
+<div class="cookie" id="cookie" hidden>
+  Questo sito usa solo cookie tecnici necessari al funzionamento, nessun cookie di profilazione.
+  <a href="/cookie-policy-ue/">Scopri di più</a>
+  <div style="margin-top:.7rem"><button class="btn btn-gold btn-sm" type="button" id="cookie-ok">Ho capito</button></div>
+</div>
+
+<script src="{{ asset('js/site.js') }}" defer></script>
+<script src="{{ asset('js/assistant.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

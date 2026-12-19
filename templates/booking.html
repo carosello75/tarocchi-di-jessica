@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_m.html" import phero, hidden, field with context %}
+{% block title %}Prenota il consulto telefonico – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Prenotazione consulenza telefonica', 'Potete programmare il vostro consulto', '', ('/contattami-ora/', 'Contattami ora')) }}
+<section><div class="wrap split" style="align-items:start">
+  <div>
+    <p class="lead">Inviami una email per prendere un appuntamento (<a href="/contatti/">clicca qui</a>) oppure su WhatsApp (<a href="{{ wa() }}" target="_blank" rel="noopener">clicca qui</a>), vi aspetto…</p>
+    <p>Oppure compila il modulo: verrai portata alla pagina di pagamento sicuro. Dopo il pagamento riceverai un'email di conferma e Jessica ti contatterà con le disponibilità.</p>
+    <img src="{{ media('/wp-content/uploads/2024/11/jessica-2.png') }}" alt="" loading="lazy" style="border-radius:var(--radius-lg);margin-top:1.5rem" width="560" height="560">
+  </div>
+  <form class="form" method="post" action="{{ act('prenota') }}">
+    {{ hidden() }}
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <div class="row">{{ field('nome', 'Nome', form=form, ac='given-name') }}{{ field('cognome', 'Cognome', form=form, ac='family-name') }}</div>
+    {{ field('email', 'Email', 'email', form=form, ac='email') }}
+    {{ field('telefono', 'Telefono', 'tel', form=form, ac='tel') }}
+    <div><label>Cartomante</label><div class="radio-cards">
+      {% set c = form.get('cartomante', cartomante or 'Jessica') %}
+      <label><input type="radio" name="cartomante" value="Jessica" {% if c != 'Sibilla' %}checked{% endif %}><span><strong>Jessica</strong><br><small>{{ S.prezzi.telefono_jessica }} · {{ S.durata_telefono }}</small></span></label>
+      <label><input type="radio" name="cartomante" value="Sibilla" {% if c == 'Sibilla' %}checked{% endif %}><span><strong>Sibilla</strong><br><small>{{ S.prezzi.telefono_sibilla }} · ore serali</small></span></label>
+    </div></div>
+    <button class="btn btn-gold">Prenota la tua consulenza e paga</button>
+    <p class="note">Inviando accetti la <a href="/privacy-policy-2/">privacy policy</a>. Consulto riservato alle donne maggiorenni.</p>
+  </form>
+</div></section>
+{% endblock %}

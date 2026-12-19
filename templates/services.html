@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% from "_m.html" import phero, cta with context %}
+{% block title %}I miei servizi – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('I miei Servizi', 'Consulti · stese · rituali · corsi', 'Scopri i miei servizi dedicati alla tua crescita personale e spirituale. Offro letture personalizzate di tarocchi per guidarti in amore, lavoro e scelte di vita, oltre a rituali energetici per riequilibrare le tue energie e attrarre positività.') }}
+<section><div class="wrap">
+  <div class="head center"><p class="lead">Ogni consulto è pensato per offrirti chiarezza e supporto, aiutandoti a ritrovare serenità e consapevolezza.<br><em>Esplora il tuo cammino con me e lasciati guidare verso nuove possibilità.</em></p></div>
+  <div class="grid g3">
+  {% for s in services %}
+    <article class="tile reveal" id="{{ s.slug }}">
+      <div class="ico" aria-hidden="true">✦</div>
+      <h3>{{ s.title }}</h3>
+      {% if s.description %}<p>{{ (s.description|striptags)[:230] }}{% if s.description|length > 230 %}…{% endif %}</p>{% endif %}
+      {% if s.links %}<ul class="sub">{% for l in s.links %}<li><a href="{{ l.link }}">{{ l.text }}</a></li>{% endfor %}</ul>{% endif %}
+      {% if s.link %}<a class="btn btn-sm" href="{{ s.link }}">{{ s.button|capitalize }}</a>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</div></section>
+{{ cta() }}
+{% endblock %}

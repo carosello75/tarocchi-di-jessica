@@ -1,0 +1,22 @@
+{% macro phero(title, eyebrow='', lead='', crumb=None) %}
+<section class="phero dark stars">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a>{% if crumb %} · <a href="{{ crumb[0] }}">{{ crumb[1] }}</a>{% endif %} · {{ title|striptags }}</div>
+    {% if eyebrow %}<span class="eyebrow">{{ eyebrow }}</span>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+{% endmacro %}
+{% macro hidden() %}{% if not STATIC %}<input type="hidden" name="_csrf" value="{{ csrf() }}">{% endif %}<div class="alert err" data-qs="errore" hidden>Controlla i campi: compila tutto correttamente e riprova.</div><input class="hp" type="text" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">{% endmacro %}
+{% macro field(name, label, type='text', form={}, req=True, ac='') %}
+<div><label for="f-{{ name }}">{{ label }}{% if req %} *{% endif %}</label>
+{% if type == 'textarea' %}<textarea id="f-{{ name }}" name="{{ name }}" {% if req %}required{% endif %}>{{ form.get(name, '') }}</textarea>
+{% else %}<input id="f-{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ form.get(name, '') }}" {% if req %}required{% endif %} {% if ac %}autocomplete="{{ ac }}"{% endif %}>{% endif %}</div>
+{% endmacro %}
+{% macro cta() %}
+<section><div class="wrap"><div class="cta-box dark stars">
+  <div><span class="eyebrow">Hai una domanda?</span><h2>Scrivimi, ti rispondo io</h2><p class="lead" style="margin:0">Per un consulto o per informazioni sui corsi, contattami con fiducia.</p></div>
+  <div class="btn-row" style="flex-direction:column"><a class="btn btn-wa" href="{{ wa() }}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-ghost" href="/contattami-ora/">Prenota un consulto</a></div>
+</div></div></section>
+{% endmacro %}

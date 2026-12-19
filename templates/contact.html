@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% from "_m.html" import phero, hidden, field with context %}
+{% block title %}Contatti – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Contatti', 'Scrivimi', 'Se desideri un consulto o maggiori informazioni sui miei corsi, inviami un’email. Sarò felice di risponderti con professionalità e discrezione.') }}
+<section><div class="wrap split" style="align-items:start">
+  <div>
+    <h2>Inviami una email</h2>
+    <p>Ti rispondo personalmente. Per una risposta più rapida puoi scrivermi anche su WhatsApp.</p>
+    <div class="btn-row" style="margin:1.5rem 0"><a class="btn btn-wa" href="{{ wa() }}" target="_blank" rel="noopener">WhatsApp {{ S.telefono_visibile }}</a>
+      <a class="btn btn-line" href="mailto:{{ S.email }}">{{ S.email }}</a></div>
+    <img src="{{ media('/wp-content/uploads/2024/11/DALL·E-2024-11-19-19.01.09-Create-a-mystical-and-elegant-image-for-cartomancy.-Feature-a-pair-of-hands-holding-a-deck-of-tarot-cards-with-intricate-designs-illuminated-by-soft-.webp') }}" alt="" loading="lazy" style="border-radius:var(--radius-lg)" width="560" height="560">
+  </div>
+  <div>
+  <div class="alert ok" data-qs="inviato" hidden><strong>Grazie!</strong> Il tuo messaggio è stato inviato. Ti risponderò al più presto.</div>
+  {% if sent %}<div class="alert ok"><strong>Grazie!</strong> Il tuo messaggio è stato inviato. Ti risponderò al più presto.</div>{% endif %}
+  <form class="form" method="post" action="{{ act('contatti') }}">
+    {{ hidden() }}
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    {{ field('nome', 'Il tuo nome', form=form, ac='name') }}
+    {{ field('email', 'La tua email', 'email', form=form, ac='email') }}
+    {{ field('oggetto', 'Oggetto', form=form) }}
+    {{ field('messaggio', 'Il tuo messaggio', 'textarea', form=form, req=False) }}
+    <button class="btn btn-gold">Invia</button>
+    <p class="note">Inviando accetti la <a href="/privacy-policy-2/">privacy policy</a>.</p>
+  </form>
+  </div>
+</div></section>
+{% endblock %}

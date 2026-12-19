@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_m.html" import phero with context %}
+{% block title %}Area membri – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Accedi ai membri', 'La community di Jessica', 'Uno spazio dove scambiare idee, chiedere consigli e confrontarti con altre allieve e cartomanti.') }}
+<section><div class="narrow center">
+  <p class="lead">La community si è spostata su WhatsApp: è più semplice, immediata e la trovi sempre sul telefono.</p>
+  <div class="btn-row" style="justify-content:center;margin:2rem 0"><a class="btn btn-wa" href="{{ wa('Ciao Jessica, vorrei entrare nella community') }}" target="_blank" rel="noopener">Chiedi di entrare</a>
+  <a class="btn btn-line" href="/area-riservata/">Area riservata corsi</a></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_m.html" import phero with context %}
+{% block main %}
+{{ phero(self.legal_title(), 'Informazioni legali', 'Ultimo aggiornamento: ' ~ year) }}
+<section><div class="narrow prose">{% block legal %}{% endblock %}</div></section>
+{% endblock %}

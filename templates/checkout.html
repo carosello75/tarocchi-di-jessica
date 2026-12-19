@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% from "_m.html" import phero, hidden, field with context %}
+{% block title %}Acquista {{ p.title }} – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Completa il tuo ordine', p.title, '', ('/prodotto/' ~ p.slug ~ '/', p.title)) }}
+<section><div class="narrow">
+  <div class="alert" data-qs="annullato" {% if not request.args.get('annullato') %}hidden{% endif %}>Il pagamento è stato annullato. Puoi riprovare quando vuoi.</div>
+  <form class="form" method="post" action="{{ act('acquista') }}">{% if STATIC %}<input type="hidden" name="pid" value="{{ p.id }}">{% endif %}
+    {{ hidden() }}
+    {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #eee;padding-bottom:1rem">
+      <strong style="font-family:var(--display);font-size:1.5rem">{{ p.title }}</strong><span class="price">{{ p.price|eur }}</span></div>
+    {{ field('nome', 'Nome e cognome', form=form, ac='name') }}
+    <div class="row">{{ field('email', 'Email', 'email', form=form, ac='email') }}{{ field('telefono', 'Telefono', 'tel', form=form, req=False, ac='tel') }}</div>
+    {{ field('note', 'Note per Jessica (facoltativo)', 'textarea', form=form, req=False) }}
+    <div><label>Metodo di pagamento</label><div class="radio-cards">
+      {% if stripe_on %}<label><input type="radio" name="metodo" value="carta" checked><span><strong>Carta, Apple Pay, Google Pay</strong><br><small>Pagamento immediato e sicuro con Stripe</small></span></label>{% endif %}
+      <label><input type="radio" name="metodo" value="bonifico" {% if not stripe_on %}checked{% endif %}><span><strong>Bonifico / Postepay</strong><br><small>Ricevi le istruzioni via email</small></span></label>
+    </div></div>
+    <button class="btn btn-gold">Procedi al pagamento</button>
+    <p class="note">Procedendo accetti i <a href="/termini-e-condizioni/">termini</a> e la <a href="/privacy-policy-2/">privacy policy</a>.</p>
+  </form>
+</div></section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_m.html" import phero, hidden, field with context %}
+{% block title %}Area riservata – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Area riservata', 'I tuoi corsi', 'Inserisci l’email usata per l’acquisto: ti invieremo un link personale per entrare. Nessuna password da ricordare.') }}
+<section><div class="narrow" style="max-width:560px">
+  <div class="alert ok" data-qs="inviato" hidden>Se l'email ha accesso a un corso, riceverai a breve il link per entrare. Controlla anche lo spam.</div>
+  <div class="alert err" data-qs="scaduto" hidden>Il link è scaduto o non è valido: richiedine uno nuovo.</div>
+  <div class="alert" data-qs="corso" {% if not request.args.get('corso') %}hidden{% endif %}>Per vedere le lezioni del corso devi prima accedere.</div>
+  {% if error %}<div class="alert err">{{ error }}</div>{% endif %}
+  {% if logged %}<div class="alert ok">Hai già accesso come <strong>{{ logged }}</strong>. <a href="/corso-oracoli/">Vai al Corso degli Oracoli</a> · <a href="/area-riservata/esci/">Esci</a></div>{% endif %}
+  {% if sent %}<div class="alert ok">Se l'email ha accesso a un corso, riceverai a breve il link per entrare. Controlla anche lo spam.</div>{% endif %}
+  <form class="form" method="post" action="{{ act('area') or '/area-riservata/' }}">
+    {{ hidden() }}
+    {{ field('email', 'La tua email', 'email', ac='email') }}
+    <button class="btn btn-gold">Inviami il link di accesso</button>
+    <p class="note">Non hai ancora il corso? <a href="/corso-degli-oracoli/">Scopri il Corso degli Oracoli</a>.</p>
+  </form>
+</div></section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% from "_m.html" import phero with context %}
+{% block title %}Consulto al telefono – Contattami ora – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Contattami ora', 'Consulto al telefono', 'Prima di effettuare il pagamento per un consulto telefonico, ti consiglio di contattarmi per verificare la disponibilità. In alternativa, puoi optare per la formula delle 7 domande scritte.') }}
+<section><div class="wrap" style="display:grid;gap:2rem">
+  <article class="person reveal" id="jessica">
+    <img src="{{ media('/wp-content/uploads/2024/11/foto-jessica-definitiva.png') }}" alt="Jessica" loading="lazy" width="260" height="325">
+    <div>
+      <span class="eyebrow">Italia</span><h2>Jessica</h2>
+      <p>Ciao, sono Jessica, prenota un consulto con me al telefono! Dopo il pagamento ti invierò una mail con scritte le mie disponibilità. Di consueto vanno {{ S.orari_jessica }}.</p>
+      <p>Se non riesci a fissare un appuntamento con me al telefono perché non ti trovi in accordo con i miei orari e giorni lavorativi, ti propongo le 7 domande con risposta oppure Sibilla, la mia operatrice che ha seguito tutti i miei corsi e che ho formato personalmente: molto brava, empatica e professionale, risponde negli orari pomeridiani e serali.</p>
+      <div class="meta"><span class="chip">💰 Costo {{ S.prezzi.telefono_jessica }}</span><span class="chip">⏳ Durata {{ S.durata_telefono }}</span><span class="chip">🕘 Lun–Ven</span></div>
+      <div class="btn-row"><a class="btn btn-gold" href="/consulenza-di-pagamento/?c=Jessica">Prenota con Jessica</a>
+        <a class="btn btn-wa" href="{{ wa('Ciao Jessica, vorrei verificare la tua disponibilità per un consulto al telefono') }}" target="_blank" rel="noopener">Verifica disponibilità</a></div>
+    </div>
+  </article>
+  <article class="person reveal" id="sibilla">
+    <img src="{{ media('/wp-content/uploads/2024/12/jessica-store.jpeg') }}" alt="Sibilla" loading="lazy" width="260" height="325">
+    <div>
+      <span class="eyebrow">Italia</span><h2>Sibilla</h2>
+      <p>Ciao, sono Sibilla, sono pronta a rispondere a tutte le tue domande e incertezze: puoi contattarmi {{ S.orari_sibilla }}.</p>
+      <div class="meta"><span class="chip">💰 Costo {{ S.prezzi.telefono_sibilla }}</span><span class="chip">⏳ Durata {{ S.durata_telefono }}</span><span class="chip">🌙 Sera</span></div>
+      <div class="btn-row"><a class="btn" href="/consulenza-di-pagamento/?c=Sibilla">Prenota con Sibilla</a></div>
+    </div>
+  </article>
+  <div class="alert center">Preferisci scrivere? <a href="/lettura-dei-tarocchi-con-risposta-scritta/"><strong>Lettura con 7 domande e risposta scritta</strong></a> · {{ S.prezzi.consulto_scritto }}</div>
+</div></section>
+{% endblock %}

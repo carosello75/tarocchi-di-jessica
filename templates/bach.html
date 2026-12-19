@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% from "_m.html" import phero, hidden, field with context %}
+{% block title %}Fiori di Bach – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Fiori di Bach', 'Rimedi floreali', 'Ti lascio qui i 38 fiori: scegli quelli che fanno al caso tuo e crea il tuo “bouquet” ideale per aiutarti dal punto di vista spirituale, mentale e fisico. Scegli al massimo 4/5 fiori.') }}
+<section><div class="narrow"><article class="prose" id="dosaggio-wrap">{{ intro|replace('<h2>Quante goccie', '<h2 id="dosaggio">Quante gocce')|safe }}</article></div></section>
+<section class="paper" id="ordina"><div class="wrap">
+  <div class="head center"><span class="eyebrow">Crea il tuo bouquet</span><h2>I 38 Fiori di Bach</h2>
+    <p class="lead">Tocca “Scegli” sui fiori che senti tuoi (massimo 5), poi invia l'ordine: si aprirà WhatsApp con il messaggio pronto per Jessica.</p>
+    {% if request.args.get('errore') %}<div class="alert err">Compila tutti i campi e scegli almeno un fiore.</div>{% endif %}
+    <label for="flower-search" class="sr-only">Cerca un fiore o un'emozione</label>
+    <input id="flower-search" placeholder="Cerca un fiore o un'emozione (es. paura, ansia, gelosia)…" style="max-width:520px;margin:1rem auto 0">
+  </div>
+  <div class="flowers" id="flowers">
+    {% for fl in flowers %}
+    <div class="flower" data-name="{{ fl.title }}" data-text="{{ (fl.title ~ ' ' ~ (fl.html|striptags))|lower }}">
+      {% if fl.image %}<img src="{{ thumb(fl.image) }}" alt="{{ fl.title }}" loading="lazy" width="210" height="210">{% endif %}
+      <div class="b"><h3>{{ fl.title }}</h3>
+        <details><summary>A cosa serve</summary>{{ fl.html|striptags }}</details>
+        <button type="button" class="pick" aria-pressed="false">Scegli</button></div>
+    </div>
+    {% endfor %}
+  </div>
+  <form class="form bouquet" method="post" action="{{ act('bach') or '/fiori-di-bach/ordina/' }}" id="bach-form">
+    {{ hidden() }}
+    <div><strong>Il tuo bouquet:</strong> <span id="bouquet-list" class="note">nessun fiore scelto</span></div>
+    <div id="bouquet-inputs"></div>
+    <div class="row">{{ field('nome', 'Nome', ac='given-name') }}{{ field('cognome', 'Cognome', ac='family-name') }}</div>
+    <div class="row">{{ field('email', 'Email', 'email', ac='email') }}{{ field('telefono', 'Telefono', 'tel', ac='tel') }}</div>
+    <button class="btn btn-wa">Invia ordine via WhatsApp</button>
+  </form>
+</div></section>
+{% endblock %}

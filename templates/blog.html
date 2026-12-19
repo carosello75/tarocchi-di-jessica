@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_m.html" import phero with context %}
+{% block title %}Il blog dei tarocchi – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Il mio Blog', 'Uno spazio magico creato apposta per te', 'Messaggi ispiratori dalle carte, gli angeli dei segni, i cristalli e tante curiosità che ti faranno sognare e riflettere. Siediti comoda, prendi una tazza della tua bevanda preferita e inizia a esplorare.') }}
+<section><div class="wrap">
+  <nav class="filters" aria-label="Filtra gli articoli">
+    <a class="btn btn-sm {% if not cat %}{% else %}btn-line{% endif %}" href="/blog/">Tutti</a>
+    {% for k, v in cats.items() %}<a class="btn btn-sm {% if cat != k %}btn-line{% endif %}" href="{{ '/blog/' ~ k ~ '/' if STATIC else '/blog/?cat=' ~ k }}">{{ v[0] }}</a>{% endfor %}
+  </nav>
+  <div class="grid g3">
+    {% for p in posts %}
+    <a class="card reveal" href="/{{ p.slug }}/" style="text-decoration:none;color:inherit">
+      {% if p.image %}<div class="media"><img src="{{ thumb(p.image) }}" alt="" loading="lazy" width="400" height="300"></div>{% endif %}
+      <div class="body"><span class="tag">{{ cats[p.group][0] if p.group in cats else 'Blog' }}</span><h3>{{ p.title }}</h3><p>{{ p.excerpt[:130] }}</p><span class="more">Leggi</span></div>
+    </a>
+    {% else %}<p class="center">Nessun articolo in questa categoria.</p>{% endfor %}
+  </div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_m.html" import phero, cta with context %}
+{% block title %}Ritualistica – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero('Ritualistica', 'Rituali energetici', intro) }}
+<section><div class="wrap">
+  {% for r in rituals %}
+  <article class="ritual reveal" id="{{ r.slug }}">
+    <div>{% if r.image %}<img src="{{ r.image }}" alt="{{ r.title }}" loading="lazy" width="520" height="520">{% endif %}</div>
+    <div>
+      <span class="eyebrow">Rituale</span>
+      <h2>{{ r.title }}</h2>
+      {% for t in r.texts %}<p>{{ t|safe }}</p>{% endfor %}
+      {% if r.extra %}<div class="extra">{% for e in r.extra %}<a href="{{ e }}" target="_blank" rel="noopener"><img src="{{ e }}" alt="Dettaglio {{ r.title }}" loading="lazy" width="120" height="120"></a>{% endfor %}</div>{% endif %}
+      <div class="btn-row"><a class="btn btn-gold" href="{{ r.link }}" target="_blank" rel="noopener">Richiedi il rituale</a>
+        <a class="btn btn-line" href="{{ wa('Ciao Jessica, vorrei informazioni sul ' ~ r.title) }}" target="_blank" rel="noopener">Chiedi informazioni</a></div>
+    </div>
+  </article>
+  {% endfor %}
+</div></section>
+{{ cta() }}
+{% endblock %}

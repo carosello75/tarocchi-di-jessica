@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% from "_m.html" import phero, cta with context %}
+{% block title %}{{ post.title }} – Tarocchi di Jessica{% endblock %}
+{% block desc %}{{ post.seo_desc or post.excerpt }}{% endblock %}
+{% block ogimg %}{{ post.image }}{% endblock %}
+{% block head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ post.title|tojson }},"datePublished":"{{ post.date }}","author":{"@type":"Person","name":"Jessica Bosco"},"image":"{{ SITE_URL }}{{ post.image }}"}</script>{% endblock %}
+{% block main %}
+{{ phero(post.title, post.cats[0] if post.cats else 'Blog', '', ('/blog/', 'Blog')) }}
+<section><div class="narrow">
+  {% if post.image %}<img src="{{ post.image }}" alt="{{ post.title }}" style="border-radius:var(--radius-lg);margin:-1rem auto 2.5rem;box-shadow:var(--shadow);max-height:620px;object-fit:cover;width:100%" width="780" height="520">{% endif %}
+  <article class="prose">{{ post.html|safe }}</article>
+</div></section>
+{% if related %}
+<section class="paper"><div class="wrap"><div class="head center"><h2>Potrebbe interessarti</h2></div>
+  <div class="grid g3">{% for p in related %}
+    <a class="card" href="/{{ p.slug }}/" style="text-decoration:none;color:inherit">
+      {% if p.image %}<div class="media"><img src="{{ thumb(p.image) }}" alt="" loading="lazy" width="400" height="300"></div>{% endif %}
+      <div class="body"><h3>{{ p.title }}</h3><span class="more">Leggi</span></div></a>{% endfor %}</div></div></section>
+{% endif %}
+{{ cta() }}
+{% endblock %}

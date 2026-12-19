@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_m.html" import phero with context %}
+{% block title %}{{ p.title }} – Tarocchi di Jessica{% endblock %}
+{% block main %}
+{{ phero(p.title, 'Servizio', '', ('/i-miei-servizi/', 'Servizi')) }}
+<section><div class="wrap split" style="align-items:start">
+  <div>{% if p.image %}<img class="photo" src="{{ p.image }}" alt="{{ p.title }}" width="560" height="560">{% endif %}</div>
+  <div>
+    <p class="price">{{ p.price|eur }}</p>
+    <div class="prose">{{ p.html|safe }}</div>
+    <a class="btn btn-gold" href="/acquista/{{ p.id }}/" style="margin-top:1rem">Acquista ora</a>
+    <p class="note" style="margin-top:1rem">Pagamento sicuro con carta, Apple Pay o Google Pay. Oppure bonifico/Postepay.</p>
+  </div>
+</div></section>
+{% endblock %}
